@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AO Desk">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173a5a"/>
+      <stop offset="0.6" stop-color="#0e2439"/>
+      <stop offset="1" stop-color="#091a2c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d58b"/>
+      <stop offset="1" stop-color="#c38b2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="422" cy="112" r="11" fill="#e7b75a"/>
+  <path d="M150 348h212" stroke="#e7b75a" stroke-width="7" stroke-linecap="round"/>
+  <text x="256" y="294" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="176" letter-spacing="-8" fill="#fbf6ea">AO</text>
+  <text x="256" y="392" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="9" fill="#e7b75a">DESK</text>
+</svg>

@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+
+# Logs and local exports
+*.log
+ao-desk-backup-*.json
+ao-desk-situation-report-*.csv
+
+# Dependencies (none are required, but keep them out if npm is ever used)
+node_modules/

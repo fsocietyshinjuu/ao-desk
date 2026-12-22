@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AO Desk">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173a5a"/>
+      <stop offset="0.6" stop-color="#0e2439"/>
+      <stop offset="1" stop-color="#091a2c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d58b"/>
+      <stop offset="1" stop-color="#c38b2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="38" y="38" width="436" height="436" rx="86" fill="none" stroke="url(#gold)" stroke-width="7" opacity=".85"/>
+  <circle cx="422" cy="100" r="11" fill="#e7b75a"/>
+  <path d="M130 360h252" stroke="#e7b75a" stroke-width="8" stroke-linecap="round"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="208" letter-spacing="-10" fill="#fbf6ea">AO</text>
+  <text x="256" y="414" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="35" letter-spacing="11" fill="#e7b75a">DESK</text>
+</svg>

@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate tag against config.js
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION=$(sed -n "s/.*version: '\([^']*\)'.*/\1/p" assets/js/config.js | head -n 1)
+          echo "Tag version: $TAG"
+          echo "config.js version: $VERSION"
+          if [ -z "$VERSION" ]; then
+            echo "::error::Could not read the version from assets/js/config.js"
+            exit 1
+          fi
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::Tag v$TAG does not match config.js version $VERSION. Update config.js and sw.js first."
+            exit 1
+          fi
+
+      - name: Build release archive
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p "ao-desk"
+          cp -R index.html manifest.webmanifest sw.js assets README.md LICENSE "ao-desk/"
+          zip -r "ao-desk-${VERSION}.zip" "ao-desk"
+          sha256sum "ao-desk-${VERSION}.zip" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: AO Desk ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            ao-desk-*.zip
+            SHA256SUMS.txt
+          fail_on_unmatched_files: true
