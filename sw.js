@@ -1,5 +1,5 @@
 /* AO Desk — offline service worker */
-const CACHE = 'ao-desk-v1.0.0';
+const CACHE = 'ao-desk-v1.1.0';
 const ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,7 @@ const ASSETS = [
   './assets/js/views/tasks.js',
   './assets/js/views/reports.js',
   './assets/js/views/settings.js',
+  './assets/js/auth.js',
   './assets/js/app.js'
 ];
 

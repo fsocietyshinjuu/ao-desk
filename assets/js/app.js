@@ -877,7 +877,7 @@
           '<div class="onboard-card onboard-card--green"><span class="onboard-card-icon">' + AO.icon('package', 19) + '</span><strong>Property &amp; Supply</strong><span>SIP-aligned procurement, stock levels that flag reorders, and ICS / PAR / RIS issuances.</span></div>' +
           '<div class="onboard-card onboard-card--gold"><span class="onboard-card-icon">' + AO.icon('coins', 19) + '</span><strong>Financial</strong><span>MOOE allotments, disbursements, liquidation deadlines, and SDO report tracking.</span></div>' +
         '</div>' +
-        '<div class="onboard-privacy">' + AO.icon('lock', 17) + '<span><strong>Private by design.</strong> Records stay in this browser — no account, no server, no internet needed. Export a backup anytime from Settings.</span></div>' +
+        '<div class="onboard-privacy">' + AO.icon('lock', 17) + '<span><strong>Private by design.</strong> Records stay in this browser or on this device — no server, no internet needed. Export a backup anytime from Settings.</span></div>' +
       '</div>';
     const footer = '<div class="onboard-actions">' +
         '<button type="button" class="btn btn-ghost onboard-blank" data-action="onboard-blank">Start with a blank desk</button>' +
@@ -1206,6 +1206,19 @@
     const importInput = $('import-file');
     if (importInput) importInput.addEventListener('change', onImportFile);
 
+    if (AO.Auth) {
+      AO.Auth.begin({
+        onAuthed: function (acct) {
+          if (acct && acct.name && !S().meta.aoName) S().meta.aoName = acct.name;
+          startWorkspace();
+        }
+      });
+    } else {
+      startWorkspace();
+    }
+  }
+
+  function startWorkspace() {
     const raw = parseHash();
     if (!window.location.hash || raw === '') {
       try { window.history.replaceState(null, '', '#/dashboard'); } catch (err) { /* ignore */ }

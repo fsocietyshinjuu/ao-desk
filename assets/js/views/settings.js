@@ -59,6 +59,7 @@
 
   function render() {
     const m = S().meta;
+    const acct = AO.Auth ? AO.Auth.account() : null;
     const counts = I.dataCounts();
     const hasData = I.hasData();
     const size = storageSize();
@@ -80,9 +81,11 @@
           profileRow('Administrative Officer', m.aoName) +
           profileRow('Position / title', m.aoTitle) +
           profileRow('Liquidation period', m.liquidationDays + ' days') +
+          (acct ? profileRow('DepEd account', acct.email) : '') +
         '</dl>' +
         '<div class="settings-actions">' +
           '<button class="btn btn-primary btn-sm" data-action="workspace-edit">' + AO.icon('edit', 15) + ' Edit workspace details</button>' +
+          '<button class="btn btn-ghost btn-sm" data-action="account-sign-out">' + AO.icon('lock', 15) + ' Sign out</button>' +
         '</div>' +
       '</section>';
 
@@ -137,7 +140,7 @@
         '<div class="app-card-main">' +
           '<span class="app-mark"><img src="assets/icons/icon.svg" alt="" width="46" height="46"></span>' +
           '<div><h2 class="app-card-title">AO Desk <span class="badge badge--gold">v' + esc(AO.version) + '</span></h2>' +
-          '<p class="app-card-text">A local-first workspace for DepEd Administrative Officers — personnel, property &amp; supply, and school finance in one calm place. Works offline, needs no account, and keeps your records in this browser.</p></div>' +
+          '<p class="app-card-text">A local-first workspace for DepEd Administrative Officers — personnel, property &amp; supply, and school finance in one calm place. Works offline, needs no server, and keeps your records in this browser.</p></div>' +
         '</div>' +
         '<div class="app-card-side">' +
           '<button class="btn btn-primary btn-sm" data-action="install-app">' + AO.icon('install', 16) + ' Install app</button>' +
@@ -149,7 +152,7 @@
         '<div class="app-tips">' +
           '<span>' + AO.icon('sparkles', 14) + ' Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to jump anywhere</span>' +
           '<span>' + AO.icon('printer', 14) + ' Print the Situation Report from the Workspace section</span>' +
-          '<span>' + AO.icon('lock', 14) + ' No servers, no tracking, no account</span>' +
+          '<span>' + AO.icon('lock', 14) + ' No servers, no tracking, local account</span>' +
         '</div>' +
       '</section>';
 

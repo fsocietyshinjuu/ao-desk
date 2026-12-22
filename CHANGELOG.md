@@ -2,6 +2,20 @@
 
 All notable changes to AO Desk are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-12-23
+
+Second release: a DepEd account gate and a Windows desktop app.
+
+### Added
+- **DepEd account gate.** Sign up and sign in with an `@deped.gov.ph` email address before opening the workspace. Accounts are stored only in this browser, with a salted SHA-256 password hash; no email is sent.
+- **Windows desktop app.** An Electron wrapper with an NSIS installer (`AO-Desk-Setup-1.1.0.exe`), built and attached to the release by GitHub Actions.
+- Account details and a **Sign out** action in Settings, plus a local sign-in reset if the password is lost.
+- PNG app icons (192×192, 512×512, maskable, and an Apple touch icon) alongside the SVG icons.
+
+### Changed
+- Workspace onboarding prefills the Administrative Officer name from the signed-in account.
+- The release workflow now builds both the web ZIP and the Windows desktop installer.
+
 ## [1.0.0] — 2026-12-23
 
 First public release of AO Desk.
